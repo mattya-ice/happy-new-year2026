@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <title>ハッピーニューイヤー！</title>
+        <meta charset="utf-8">
+        <style>
+            body {
+                max-width: 800px;
+                margin: 0 auto;
+                text-align: center;
+                padding: 20px;
+            }
+            textarea {
+                width: 400px;
+                height: 200px;
+                max-width: 90%;
+            }
+            #previewContainer {
+                margin: 15px auto;
+            }
+            #previewImage {
+                max-width: 90%;
+                max-height: 400px;
+                border-radius: 8px;
+                display: none;
+                margin: 10px auto;
+            }
+            #removeImageBtn {
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>ハッピーニューイヤー！</h1>
+        <p><small>Happy New Year!</small></p>
+        <p>もうあっという間に2026年も終わりです、今年はCommCenterPatchをAIに作ってもらったりGithubを始めたり...</p>
+        <p>あなたもメモを書きませんか？</p>
+
+        <textarea id="memo">今年もありがとうございました！！！</textarea>
+
+        <div id="previewContainer">
+            <p><small>2026年で一番きれいな画像を載せたらまたいつか開いたときに見れます</small></p>
+            <input type="file" id="imageInput" accept="image/*">
+            <br>
+            <img id="previewImage" alt="保存された画像">
+            <br>
+            <button id="removeImageBtn" type="button">画像を削除</button>
+        </div>
+
+        <p>新年まで</p>
+        <p id="countdown">計算中...</p>
+
+        <script>
+
+            const target = new Date("2027-01-01T00:00:00+09:00");
+            const countdownEl = document.getElementById("countdown");
+
+            function upd() {
+                const now = new Date();
+                const diff = target - now; 
+                if (diff <= 0) {
+                    countdownEl.textContent = "2027年 あけましておめでとうございます！頑張ってください";
+                    clearInterval(timerID);
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+                countdownEl.textContent = `0か月${days}日${hours}時${minutes}分${seconds}秒`;
+            }
+
+            upd();
+            const timerID = setInterval(upd, 1000);
+            const memoEl = document.getElementById("memo");
+            const savedMemo = localStorage.getItem("newYearMemo2026");
+            if (savedMemo !== null) {
+                memoEl.value = savedMemo;
+            }
+            memoEl.addEventListener("input", () => {
+                localStorage.setItem("newYearMemo2026", memoEl.value);
+            });
+
+            const imageInput = document.getElementById("imageInput");
+            const previewImage = document.getElementById("previewImage");
+            const removeImageBtn = document.getElementById("removeImageBtn");
+            const IMAGE_KEY = "newYearImage2026";
+
+            function showImage(base64Data) {
+                previewImage.src = base64Data;
+                previewImage.style.display = "block";
+                removeImageBtn.style.display = "inline-block";
+            }
+
+            function hideImage() {
+                previewImage.src = "";
+                previewImage.style.display = "none";
+                removeImageBtn.style.display = "none";
+                imageInput.value = "";
+            }
+            const savedImage = localStorage.getItem(IMAGE_KEY);
+            if (savedImage) {
+                showImage(savedImage);
+            }
+            imageInput.addEventListener("change", (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const base64Data = e.target.result;
+                    try {
+                        localStorage.setItem(IMAGE_KEY, base64Data);
+                        showImage(base64Data);
+                    } catch (err) {
+                        alert("画像サイズが大きすぎるため保存できませんでした。もう少し小さい画像を選んでください。");
+                        hideImage();
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+            removeImageBtn.addEventListener("click", () => {
+                localStorage.removeItem(IMAGE_KEY);
+                hideImage();
+            });
+        </script>
+        <a href="https://github.com/mattya-ice"> <img src="https://github.githubassets.com/favicons/favicon.png">My Github Account!!!</a>
+    </body>
+</html>
