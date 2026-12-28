@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <title>ハッピーニューイヤー！</title>
+        <meta charset="utf-8">
+        <style>
+            body {
+                max-width: 800px;
+                margin: 0 auto;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>ハッピーニューイヤー！</h1>
+        <p><small>Happy New Year!</small></p>
+        <p>もうあっという間に2026年も終わりです、今年はCommCenterPatchをAIに作ってもらったりGithubを始めたり...</p>
+        <p>あなたもメモを書きませんか？</p>
+        <textarea style="width: 400px; height: 300px; max-width: 90%;">今年もありがとうございました！！！</textarea>
+        <p>新年まで</p>
+        <p id="countdown">計算中...</p>
+        <a href="https://github.com/mattya-ice"> <img src="https://github.githubassets.com/favicons/favicon.png">My Github Account!!!</a>
+
+        <script>
+            const target = new Date("2027-01-01T00:00:00+09:00");
+            const countdownEl = document.getElementById("countdown");
+
+            function upd() {
+                const now = new Date();
+                const diff = target - now; 
+                if (diff <= 0) {
+                    countdownEl.textContent = "2027年 あけましておめでとうございます！ ";
+                    clearInterval(timerID);
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+                countdownEl.textContent = `0か月${days}日${hours}時${minutes}分${seconds}秒`;
+            }
+
+            upd();
+            const timerID = setInterval(upd, 1000);
+        </script>
+    </body>
+</html>
